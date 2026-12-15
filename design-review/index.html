@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PIMS 平台 · 架构设计评审</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">PIMS</div>
+      <div class="brand-txt">
+        <h1>架构设计评审</h1>
+        <p>最简目录树 v1 · 10 单元 · 可交互确认</p>
+      </div>
+    </div>
+
+    <div class="topbar-mid">
+      <div class="seg" id="viewTabs">
+        <button data-view="overview" class="on">评审总览</button>
+        <button data-view="tree">目录结构</button>
+      </div>
+    </div>
+
+    <div class="topbar-right">
+      <div class="prog" title="已确认节点 / 需评审节点">
+        <div class="donut" id="donut"><span id="donutPct">0%</span></div>
+        <div class="prog-txt">
+          <b id="progLabel">0 / 0 已确认</b>
+          <small id="progSub">待确认 0 · 待讨论 0</small>
+        </div>
+      </div>
+      <div class="acts">
+        <button class="btn ghost" id="btnTheme" title="切换文档明暗">◐</button>
+        <button class="btn ghost" id="btnImport" title="导入评审 JSON">导入</button>
+        <button class="btn ghost" id="btnReset" title="恢复初始设计">重置</button>
+        <button class="btn" id="btnExportMd">导出纪要</button>
+        <button class="btn primary" id="btnExportJson">导出 JSON</button>
+      </div>
+      <input type="file" id="fileInput" accept="application/json" hidden>
+    </div>
+  </header>
+
+  <aside class="sidebar">
+    <div class="side-head">
+      <input id="search" type="search" placeholder="搜索模块 / 问题…" autocomplete="off">
+      <div class="filter" id="filter">
+        <button data-f="all" class="on">全部</button>
+        <button data-f="pending">待确认</button>
+        <button data-f="discuss">待讨论</button>
+        <button data-f="revise">需修改</button>
+        <button data-f="ok">已确认</button>
+      </div>
+    </div>
+    <nav class="tree-wrap"><ul class="tree" id="tree"></ul></nav>
+    <div class="side-foot">
+      <label class="who">评审人
+        <input id="author" placeholder="你的名字" autocomplete="off">
+      </label>
+      <small>改动自动存本地浏览器</small>
+    </div>
+  </aside>
+
+  <main class="main" id="main"></main>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
